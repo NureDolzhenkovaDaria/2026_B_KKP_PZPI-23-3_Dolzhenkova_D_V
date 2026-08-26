@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+media_library.db
+chroma_db/
+.vscode/

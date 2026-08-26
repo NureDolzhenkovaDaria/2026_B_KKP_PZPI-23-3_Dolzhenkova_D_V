@@ -1,0 +1,27 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: mediatheka_backend
+    ports:
+      - "8000:8000"
+    restart: always
+
+    volumes:
+      - ./media_library.db:/app/media_library.db
+      - ./chroma_db:/app/chroma_db
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: mediatheka_frontend
+    ports:
+      - "8501:8501"
+    restart: always
+    depends_on:
+      - backend
+      
